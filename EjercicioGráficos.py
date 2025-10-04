@@ -19,3 +19,38 @@ eje6 = figura.add_subplot(gs[2, 3])
 ejes = [eje1, eje2, eje3, eje4, eje5, eje6] 
 tipografico = ['plot', 'scatter', 'boxplot', 'hist', 'bar', 'pie'] 
 titulofigura = "Ejercicio para subir a Github"
+
+for i, eje in enumerate(ejes):
+    tipo = tipografico[i]
+    y_data = datos[i, :]
+    x_data = np.arange(len(y_data))
+    etiquetas = f'Datos de la fila {i+1}'
+    if tipo == 'plot':
+        eje.plot(x_data, y_data, label=etiquetas, color='#e07122', alpha=0.8)
+        eje.set_title(f'Figura {i+1}: Gráfico de línea') 
+        eje.legend(loc='lower center')
+    elif tipo == 'scatter':
+        eje.scatter(x_data, y_data, s=10, color='#590e3e', label=etiquetas)
+        eje.set_title(f'Figura {i+1}: Gráfico de dispersión')
+        eje.legend(loc='upper left')
+    elif tipo == 'boxplot':
+        eje.boxplot(y_data, vert=False)
+        eje.set_title(f'Figura {i+1}: Cajas y bigotes') 
+        eje.set_yticks([]) 
+    elif tipo == 'hist':
+        eje.hist(y_data, bins=20, label=etiquetas, color='#5ae0a8', edgecolor='black', alpha=0.9)
+        eje.set_xlabel('Valores en x')
+        eje.set_title(f'Figura {i+1}: Histograma')
+    elif tipo == 'bar':
+        eje.bar(x_data[:10], y_data[:10], label=etiquetas, color='#4162b5', alpha=0.8)
+        eje.set_title(f'Figura {i+1}: Gráfico de barras')
+        eje.legend()
+    elif tipo == 'pie':
+        segmentos = y_data[:5] / np.sum(y_data[:5]) * 100 if np.sum(y_data[:5]) != 0 else np.full(5, 20.0)
+        etiquetas_pie = [f'Seg {j+1}' for j in range(5)]
+        colores = ['#a8a87b', '#a6de8c', '#64dec5', '#8c78e3', '#fa7ddb']
+        eje.pie(segmentos, labels=etiquetas_pie, autopct='%1.1f%%', startangle=90,colors=colores)
+        eje.set_title(f'Figura {i+1}: Diagrama de pastel')
+    if tipo not in ['boxplot', 'pie', 'hist', 'bar']: 
+        eje.set_xlabel('Puntos')
+        eje.set_ylabel('Números aleatorios')
