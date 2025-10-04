@@ -54,3 +54,9 @@ for i, eje in enumerate(ejes):
     if tipo not in ['boxplot', 'pie', 'hist', 'bar']: 
         eje.set_xlabel('Puntos')
         eje.set_ylabel('Números aleatorios')
+
+    eje.grid(True, linestyle='-', alpha=0.8, color='gray') 
+
+figura.suptitle(titulofigura, fontsize=16, fontweight='bold')
+plt.tight_layout(rect=[0, 0.03, 1, 0.95], h_pad=1.5, w_pad=1.0)
+plt.show()
