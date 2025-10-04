@@ -8,6 +8,9 @@ matriz = vector.reshape(120, 6)
 matrizT = matriz.T
 datos = matrizT
 
+matrizF = np.array(matrizT, order='F', copy=True)
+matrizC = np.array(matrizT, order='C', copy=True)
+
 figura = plt.figure(figsize=(14, 10))
 gs = GridSpec(3, 4, figure=figura)
 eje1 = figura.add_subplot(gs[0, 0:2])
